@@ -1,0 +1,32 @@
+name: AI Coordinator
+run-name: "AI Coordinator ${{ inputs.pilot_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      pilot_id:
+        required: true
+      approval_sha256:
+        required: true
+      task_b64:
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-coordinator-${{ inputs.pilot_id }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Run the sample task
+        env:
+          COORDINATOR_TASK_B64: ${{ inputs.task_b64 }}
+          COORDINATOR_APPROVAL: ${{ inputs.approval_sha256 }}
+          COORDINATOR_PILOT_ID: ${{ inputs.pilot_id }}
+        run: python3 .github/demo.py

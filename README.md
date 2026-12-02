@@ -1,2 +1,5 @@
-# ai-coordinator-starter
-Starter repository for the AI Coordinator demo
+# AI Координатор · пример за GitHub
+
+Създайте свое частно хранилище чрез **Use this template**, после изберете само него при свързването от [AI Координатор](https://ai-coordinator-web.web.app/).
+
+Примерът преименува колона в отчет с измислени данни. Изпълнява се в GitHub Actions и записва резултата в отделен клон. Няма AI заявки и няма нужда от API ключове.
